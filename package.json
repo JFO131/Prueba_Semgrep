@@ -1,0 +1,17 @@
+{
+  "name": "mini-proyecto",
+  "version": "1.0.0",
+  "description": "Backend sencillo con Express + SQLite, una tabla y un endpoint POST",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "express": "^4.21.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
