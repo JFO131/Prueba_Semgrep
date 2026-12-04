@@ -1,5 +1,4 @@
 const app = require("express")();
-const { exec } = require("child_process");
 const db = new (require("better-sqlite3"))("datos.db");
 
 app.use(require("express").json());
@@ -11,9 +10,6 @@ app.post("/usuarios", (req, res) => {
 
   const stmt = db.prepare("INSERT INTO usuarios (nombre, correo) VALUES (?, ?)");
   const info = stmt.run(nombre, correo);
-
-  // ERROR : inyeccion de comandos (el usuario controla un comando del sistema)
-  exec("echo " + req.body.nombre);
 
   res.status(201).json({ id: info.lastInsertRowid, nombre, correo });
 });
